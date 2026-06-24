@@ -1,3 +1,6 @@
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 export async function GET() {
   const token = process.env.HUBSPOT_API_KEY;
 
@@ -34,6 +37,7 @@ export async function GET() {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify(body),
+        cache: 'no-store',
       });
 
       if (!res.ok) {
@@ -51,7 +55,12 @@ export async function GET() {
       }
     }
 
-    return Response.json({ contacts: allContacts }, { headers: { 'Cache-Control': 'no-store, max-age=0' } });
+    return Response.json({ contacts: allContacts }, { 
+      headers: { 
+        'Cache-Control': 'no-store, no-cache, must-revalidate, max-age=0',
+        'Pragma': 'no-cache'
+      } 
+    });
   } catch (e) {
     return Response.json({ error: e.message }, { status: 500 });
   }
