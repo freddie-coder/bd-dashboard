@@ -253,7 +253,7 @@ export default function Dashboard() {
           <div style={s.card}>
             <div style={s.cardLabel}>Still to win</div>
             <div style={s.cardValue}>{fmtK(remaining)}</div>
-            <div style={s.cardSub}>to hit £1m target</div>
+            <div style={s.cardSub}>to hit £1.15m target</div>
           </div>
           <div style={s.card}>
             <div style={s.cardLabel}>NB pipeline</div>
